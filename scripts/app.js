@@ -253,23 +253,96 @@ document.addEventListener('DOMContentLoaded', () => {
         if (video) video.play().catch(() => { /* browser wants a tap on the play button */ });
     }
 
+    // ---- MIT Portfolio folder ----
+    // The big folder in the middle of the desktop. It gathers what an
+    // MIT Media Lab reviewer needs: each item opens a window that already
+    // exists on the site, except the slides, which open in a new tab.
+    const MIT_SLIDES_URL = 'https://claude.ai/artifact/55gsTHs5wdwBtt1pZ1fjGo';
+    const MIT_ITEMS = [
+        { label: 'Portfolio Slides', icon: 'i-slides', href: MIT_SLIDES_URL },
+        { label: 'Resume', icon: 'i-resume', open: 'resume' },
+        { label: 'CV', icon: 'i-cv', open: 'cv' },
+        { label: 'My Projects', icon: 'i-projects', open: 'projects' },
+        { label: 'Probability Lab Demo', icon: 'i-mediaplayer', open: 'demo' },
+        { label: 'My Art', icon: 'i-art', open: 'art' },
+        { label: 'About Me', icon: 'i-about', open: 'about' },
+        { label: 'Contact', icon: 'i-contact', open: 'contact' }
+    ];
+
+    function mitFolderHtml() {
+        const items = MIT_ITEMS.map(item => {
+            const inner = `
+                <span class="art-thumb-frame"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${item.icon}" /></svg></span>
+                <span class="art-thumb-label">${item.label}</span>`;
+            return item.href
+                ? `<a class="art-thumb" href="${item.href}" target="_blank" rel="noopener noreferrer" title="${item.label} (opens in a new tab)">${inner}</a>`
+                : `<button class="art-thumb" data-open="${item.open}" title="${item.label}">${inner}</button>`;
+        }).join('');
+        return `
+            <div class="art-explorer">
+                <div class="art-toolbar">
+                    <svg viewBox="0 0 32 32"><use href="#i-mit" /></svg>
+                    <span>C:\\Users\\Benjamin\\MIT Portfolio</span>
+                </div>
+                <div class="art-grid mit-grid">${items}</div>
+                <div class="art-status">${MIT_ITEMS.length} objects — Joosung (Benjamin) Park, application to the MIT Media Lab</div>
+            </div>
+        `;
+    }
+
+    function setupMitFolder() {
+        const folder = document.getElementById('win-mit');
+        if (folder.dataset.wired) return;
+        folder.dataset.wired = '1';
+        folder.querySelectorAll('[data-open]').forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.dataset.open;
+                if (target === 'demo') openDemoVideo();
+                else openContent(target);
+            });
+        });
+    }
+
+    // ---- Resume and CV ----
+    // Both open in the same kind of window: a PDF drawn page by page, a
+    // button to switch to the other document, and a Download button.
+    const PDF_DOCS = {
+        resume: { file: 'assets/resume.pdf', title: 'Benjamin Park - Resume', icon: 'i-resume', name: 'resume', other: 'cv', otherLabel: 'View CV' },
+        cv: { file: 'assets/cv.pdf', title: 'Benjamin Park - CV', icon: 'i-cv', name: 'CV', other: 'resume', otherLabel: 'View Resume' }
+    };
+
+    function pdfWindowHtml(key) {
+        const d = PDF_DOCS[key];
+        return `
+            <div style="display: flex; flex-direction: column; height: 100%;">
+                <div style="padding: 10px 14px; background: #f0f0f0; border-bottom: 1px solid #ccc; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <svg viewBox="0 0 32 32" style="width: 16px; height: 16px;"><use href="#${d.icon}" /></svg>
+                    <span style="font-weight: bold;">${d.title}</span>
+                    <button type="button" class="xp-button pdf-switch" data-other="${d.other}" style="padding: 5px 14px; font-size: 12px; margin-left: auto;">${d.otherLabel}</button>
+                    <a href="${d.file}" target="_blank" rel="noopener noreferrer" class="xp-button" style="padding: 5px 14px; text-decoration: none; font-size: 12px;">
+                        Download PDF
+                    </a>
+                </div>
+                <div class="pdf-pages" style="flex: 1; overflow: auto; background: #6B7A8C; padding: 12px 0;">
+                    <p style="text-align: center; color: #FFF;">Loading ${d.name}…</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function setupPdfWindow(key) {
+        const win = document.getElementById(`win-${key}`);
+        if (!win || win.dataset.wired) return;
+        win.dataset.wired = '1';
+        win.querySelector('.pdf-switch').addEventListener('click', (e) => openContent(e.currentTarget.dataset.other));
+        renderPdf(win.querySelector('.pdf-pages'), PDF_DOCS[key]);
+    }
+
     // Content Loader
     function openContent(key) {
         const contentMap = {
-            'resume': `
-                <div style="display: flex; flex-direction: column; height: 100%;">
-                    <div style="padding: 10px 14px; background: #f0f0f0; border-bottom: 1px solid #ccc; display: flex; align-items: center; gap: 10px;">
-                        <svg viewBox="0 0 32 32" style="width: 16px; height: 16px;"><use href="#i-resume" /></svg>
-                        <span style="font-weight: bold;">Benjamin Park - Resume</span>
-                        <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="xp-button" style="padding: 5px 14px; text-decoration: none; font-size: 12px; margin-left: auto;">
-                            Download PDF
-                        </a>
-                    </div>
-                    <div id="pdf-pages" style="flex: 1; overflow: auto; background: #6B7A8C; padding: 12px 0;">
-                        <p style="text-align: center; color: #FFF;">Loading resume…</p>
-                    </div>
-                </div>
-            `,
+            'resume': pdfWindowHtml('resume'),
+            'cv': pdfWindowHtml('cv'),
             'projects': `
                 <h2><svg viewBox="0 0 32 32"><use href="#i-projects" /></svg> My Projects</h2>
                 <hr>
@@ -318,6 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             `,
             'art': artFolderHtml(),
+            'mit': mitFolderHtml(),
             'about': `
                 <h2><svg viewBox="0 0 32 32"><use href="#i-about" /></svg> About Me</h2>
                 <hr>
@@ -389,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </tr>
                 </table>
                 <br>
-                <p style="color: #555;">I am currently looking for internship opportunities. Feel free to reach out! 👋</p>
+                <p style="color: #555;">Feel free to reach out! 👋</p>
             `,
             'terminal': `
                 <div class="terminal-app">
@@ -405,8 +479,10 @@ Type 'help' to see what's here.</div>
 
         const titleMap = {
             'resume': 'Resume',
+            'cv': 'CV',
             'projects': 'My Projects',
             'art': 'My Art',
+            'mit': 'MIT Portfolio',
             'about': 'About Me.txt - Notepad',
             'contact': 'Contact',
             'terminal': 'Command Prompt'
@@ -414,12 +490,13 @@ Type 'help' to see what's here.</div>
 
         // The resume, art folder, and terminal windows hold full-bleed app
         // views, so they open without the usual text padding.
-        const flushWindows = ['resume', 'art', 'terminal'];
+        const flushWindows = ['resume', 'cv', 'art', 'mit', 'terminal'];
 
         if (contentMap[key]) {
             wm.openWindow(key, titleMap[key], contentMap[key], flushWindows.includes(key) ? { flush: true } : {});
-            if (key === 'resume') renderResumePdf();
+            if (key === 'resume' || key === 'cv') setupPdfWindow(key);
             if (key === 'art') setupArtFolder();
+            if (key === 'mit') setupMitFolder();
             if (key === 'projects') setupProjects();
             if (key === 'terminal') setupTerminal();
             noteWindowOpened(key);
@@ -478,17 +555,16 @@ Type 'help' to see what's here.</div>
         setTimeout(dismiss, 15000);
     }
 
-    // Draws each page of the resume PDF onto a canvas inside the window.
+    // Draws each page of a PDF (the resume or the CV) onto a canvas inside its window.
     // Pages are rendered at the screen's pixel density so text stays sharp,
     // and redrawn whenever the window changes size (maximize, restore, resize).
-    async function renderResumePdf() {
-        const holder = document.getElementById('pdf-pages');
+    async function renderPdf(holder, doc) {
         if (!holder || holder.dataset.rendered) return;
 
         const fallback = `
             <div style="padding: 30px; text-align: center; color: #FFF;">
-                <p>The resume preview could not load.</p>
-                <p><a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" style="color: #CFE4FF;">Open the resume in a new tab</a> instead.</p>
+                <p>The ${doc.name} preview could not load.</p>
+                <p><a href="${doc.file}" target="_blank" rel="noopener noreferrer" style="color: #CFE4FF;">Open the ${doc.name} in a new tab</a> instead.</p>
             </div>
         `;
 
@@ -500,7 +576,7 @@ Type 'help' to see what's here.</div>
         try {
             pdfjsLib.GlobalWorkerOptions.workerSrc =
                 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            const pdf = await pdfjsLib.getDocument('assets/resume.pdf').promise;
+            const pdf = await pdfjsLib.getDocument(doc.file).promise;
             holder.dataset.rendered = '1';
 
             let lastWidth = 0;
@@ -588,6 +664,7 @@ Type 'help' to see what's here.</div>
                 'about_me.txt': 'CS + Math student at Penn State, rows, draws, and wants to build a house someday.',
                 'contact.txt': 'pjs84833@gmail.com | jqp6076@psu.edu | github.com/GraphoLogiCode',
                 'resume.pdf': 'Binary file. Try double-clicking the Resume icon instead.',
+                'cv.pdf': "Binary file. Type 'cv' to open it in a window instead.",
                 'house_blueprint.dwg': 'Blueprint not found. Ask again after graduation.',
                 'secrets.txt': 'You found the secret file. There is nothing here yet — check back later.'
             };
@@ -615,8 +692,10 @@ Type 'help' to see what's here.</div>
                     '  whoami        - who is running this session',
                     '  about         - quick bio',
                     '  resume        - open the resume window',
+                    '  cv            - open the CV window',
                     '  projects      - open the projects window',
                     '  art           - open the art folder',
+                    '  mit           - open the MIT Portfolio folder',
                     '  contact       - open the contact window',
                     '  ls / dir      - list files here',
                     '  cat <file>    - view a file',
@@ -633,14 +712,18 @@ Type 'help' to see what's here.</div>
                 print("CS student at Penn State, minoring in math and art. Rows, draws, and wants to build a house someday — logically supported and well-designed. Type 'about --full' for the full window.");
             } else if (cmd === 'resume') {
                 openAndNote('resume', 'Resume');
+            } else if (cmd === 'cv') {
+                openAndNote('cv', 'CV');
             } else if (cmd === 'projects') {
                 openAndNote('projects', 'My Projects');
+            } else if (cmd === 'mit') {
+                openAndNote('mit', 'MIT Portfolio');
             } else if (cmd === 'art') {
                 openAndNote('art', 'My Art');
             } else if (cmd === 'contact') {
                 openAndNote('contact', 'Contact');
             } else if (cmd === 'ls' || cmd === 'dir') {
-                print(' Directory of C:\\Users\\Benjamin\n\nresume.pdf\nprojects\\\nart\\\nabout_me.txt\ncontact.txt\nhouse_blueprint.dwg   [in progress]\nsecrets.txt');
+                print(' Directory of C:\\Users\\Benjamin\n\nresume.pdf\ncv.pdf\nMIT Portfolio\\\nprojects\\\nart\\\nabout_me.txt\ncontact.txt\nhouse_blueprint.dwg   [in progress]\nsecrets.txt');
             } else if (cmd === 'cat') {
                 handleCat(rest);
             } else if (lower === 'sudo make me a sandwich') {
