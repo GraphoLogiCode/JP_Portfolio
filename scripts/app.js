@@ -439,7 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </tr>
                 </table>
                 <br>
-                <p style="color: #555;">I am currently looking for internship opportunities. Feel free to reach out! 👋</p>
+                <p style="color: #555;">Feel free to reach out! 👋</p>
             `,
             'terminal': `
                 <div class="terminal-app">
