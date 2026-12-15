@@ -103,49 +103,168 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ---- Art folder ----
-    // One entry per piece, shown in this order. To add artwork: put a
-    // full-size image in assets/art/ and a small copy with the same name in
-    // assets/art/thumbs/, then add a line here.
-    // Videos work too: set `video` to the .mp4 in assets/art/, `file` to a
-    // poster frame for it, and `thumb` to the name of its thumbnail.
+    // Organized like the art portfolio deck: categories, then one entry per
+    // piece, each with its own photos (and videos) and the words about it.
+    // To add a piece: put full-size images in assets/art/, a small copy of
+    // the first one in assets/art/thumbs/, and add an entry below.
+    // A photo with `video` set plays that .mp4, with `file` as its poster.
     const ART111 = 'ART 111, Penn State, Fall 2026';
-    const ART_PIECES = [
-        { video: 'q-seum.mp4', file: 'q-seum-video-poster.jpg', thumb: 'q-seum-video.jpg', title: 'Q-Seum (video)', detail: `Group installation with Brayden & Anthony · ${ART111}` },
-        { file: 'q-seum-poster.jpg', title: 'Q-Seum', detail: `Group installation with Brayden & Anthony · ${ART111}` },
-        { video: 'social-media-work.mp4', file: 'social-media-work-video-poster.jpg', thumb: 'social-media-work-video.jpg', title: 'Social Media Work (video)', detail: ART111 },
-        { file: 'woodworking-part1-1.jpg', title: 'Woodworking, Part 1 (front)', detail: `Carved wood, wall piece · ${ART111}` },
-        { file: 'woodworking-part1-2.jpg', title: 'Woodworking, Part 1 (left)', detail: `Carved wood, wall piece · ${ART111}` },
-        { file: 'woodworking-part1-3.jpg', title: 'Woodworking, Part 1 (right)', detail: `Carved wood, wall piece · ${ART111}` },
-        { file: 'woodworking-part2.jpg', title: 'Woodworking, Part 2', detail: `Wood · ${ART111}` },
-        { file: 'woodworking-sketches.jpg', title: 'Woodworking: Sketches', detail: `Brainstorming sketches and outline · ${ART111}` },
-        { file: 'woodworking-template.jpg', title: 'Woodworking: Cut Plan', detail: `Pattern for the cardboard prototype of Part 1 · ${ART111}` },
-        { file: 'remembrance-bicycle-1.jpg', title: 'Objects of Remembrance (1)', detail: `Wire sculpture · ${ART111}` },
-        { file: 'remembrance-bicycle-2.jpg', title: 'Objects of Remembrance (2)', detail: `Wire sculpture · ${ART111}` },
-        { file: 'remembrance-bicycle-3.jpg', title: 'Objects of Remembrance (3)', detail: `Wire sculpture · ${ART111}` },
-        { file: 'mirror-figure-front.jpg', title: 'Mirror Figure (front)', detail: 'Sculpture, mixed media' },
-        { file: 'mirror-figure-side.jpg', title: 'Mirror Figure (side)', detail: 'Sculpture, mixed media' },
-        { file: 'strap-figure.jpg', title: 'Untitled Figure', detail: 'Sculpture' },
-        { file: 'self-portrait-2019.jpg', title: 'Self-Portrait', detail: 'Drawing, 2019' },
-        { file: 'two-children-2019.jpg', title: 'Two Children', detail: 'Charcoal, 2019' },
-        { file: 'skull-still-life-2019.jpg', title: 'Still Life with Skull', detail: 'Charcoal, 2019' }
+    const ART_GROUPS = [
+        { name: 'Woodworking', pieces: [
+            { title: 'Gazelle', label: 'Woodworking 01', course: ART111,
+              materials: 'Wood, acrylic paint, wood-burning tool',
+              method: 'Two hand-carved horns set into a plywood face with two round eye holes. The face is burned and scored with a wood-burning tool; the horns are painted with acrylic washes over the bare wood.',
+              photos: [
+                { file: 'gazelle-1.jpg', caption: 'Front' },
+                { file: 'gazelle-2.jpg', caption: 'Left side' },
+                { file: 'gazelle-3.jpg', caption: 'Right side' },
+                { file: 'woodworking-sketches.jpg', caption: 'Brainstorming sketches' },
+                { file: 'woodworking-template.jpg', caption: 'Cut plan for the cardboard prototype' }
+              ] },
+            { title: 'Boat', label: 'Woodworking 02', course: ART111,
+              materials: 'Wood, acrylic paint, wood-burning tool',
+              method: 'A carved wooden hull holds a tall, flat sail on a thin mast. The sail is cut with a row of teeth along one edge and painted dark red and black in acrylic; the hull is finished in dark brown.',
+              idea: 'I have always felt like a traveler, so I made a boat to carry that feeling.',
+              photos: [
+                { file: 'boat-1.jpg', caption: 'The full sculpture' },
+                { file: 'boat-2.jpg', caption: 'Detail of the sail' },
+                { file: 'boat-3.jpg', caption: 'Detail of the hull' }
+              ] }
+        ] },
+        { name: 'Public Art', pieces: [
+            { title: 'Public Art', label: 'Public Art 01',
+              materials: 'Mini mirrors, wood (stand), 3D printing, paper',
+              method: 'A walking figure based on the pedestrian crossing signal, installed beside a crosswalk button. Its dark body is covered in mini mirror tiles that catch the light, and it stands on a wooden base.',
+              idea: 'A warning about our data. Surveillance cameras watch us on the street, and the data they collect can be misused.',
+              photos: [
+                { file: 'public-art-1.jpg', caption: 'Installed beside the crosswalk button' },
+                { file: 'public-art-2.jpg', caption: 'Side view, mid-stride' },
+                { file: 'public-art-3.jpg', caption: 'The site, under the crossing signal' },
+                { file: 'mirror-figure-front.jpg', caption: 'Studio view, front' },
+                { file: 'mirror-figure-side.jpg', caption: 'Studio view, side' }
+              ] }
+        ] },
+        { name: 'Wire Sculpture', pieces: [
+            { title: 'Objects of Remembrance', label: 'Wire Sculpture 01', course: ART111,
+              materials: 'Aluminum wire',
+              method: 'A bicycle built entirely from aluminum wire. Twisted strands form the frame and spokes, tight coils wrap the wheel rims, and still use same wire to express looseness springs shape the seat, handlebars.',
+              idea: 'Riding a bicycle is something I learned when I was young. This piece holds on to that memory.',
+              photos: [
+                { file: 'remembrance-1.jpg', caption: 'Three-quarter view' },
+                { file: 'remembrance-2.jpg', caption: 'Side view' },
+                { file: 'remembrance-3.jpg', caption: 'From above' }
+              ] }
+        ] },
+        { name: 'Ceramics', pieces: [
+            { title: 'Ceramic Figure', label: 'Ceramics 01',
+              materials: 'White clay, kiln-fired',
+              method: 'Hand-built in ceramics class, then fired in the kiln. A hooded figure cups a small open vessel in both hands.',
+              idea: 'I made this to remind myself to appreciate the things I have.', ideaLabel: 'Why',
+              photos: [
+                { file: 'ceramic-figure-1.jpg', caption: 'Front' },
+                { file: 'ceramic-figure-2.jpg', caption: 'Left side' },
+                { file: 'ceramic-figure-3.jpg', caption: 'Back' },
+                { file: 'ceramic-figure-4.jpg', caption: 'Right side' }
+              ] },
+            { title: 'Data Machine', label: 'Ceramics 02',
+              materials: 'White clay',
+              method: 'Hand-built. A carved, tube-like body rises to a stepped tower of stacked clay slabs, wrapped in loose ribbons of clay.',
+              idea: 'The whole piece is a big machine that collects all the data, and the top is where it processes that data.',
+              photos: [
+                { file: 'data-machine-1.jpg', caption: 'Front' },
+                { file: 'data-machine-2.jpg', caption: 'Side' },
+                { file: 'strap-figure.jpg', caption: 'Studio view' }
+              ] },
+            { title: 'Pottery', label: 'Ceramics 03', thumb: 'pottery-2.jpg',
+              materials: 'Clay and glaze',
+              method: 'Cups and a bowl, glazed and kiln-fired.',
+              photos: [
+                { file: 'pottery-1.jpg', caption: 'Stacked: light blue, dark blue and sage-green cups' },
+                { file: 'pottery-2.jpg', caption: 'Stacked: olive-yellow, dark blue, speckled blue and green cups' },
+                { file: 'pottery-3.jpg', caption: 'Sage-green cup with a diagonal white band' },
+                { file: 'pottery-4.jpg', caption: 'Light blue over dark blue, uneven rim' },
+                { file: 'pottery-5.jpg', caption: 'Dark navy cup with a mottled blue glaze' },
+                { file: 'pottery-6.jpg', caption: 'Bowl with a wavy, star-shaped rim' },
+                { file: 'pottery-7.jpg', caption: 'Olive-yellow cup with a bulging form' },
+                { file: 'pottery-8.jpg', caption: 'Dipped in dark blue, with a drip over bare clay' },
+                { file: 'pottery-9.jpg', caption: 'Speckled blue fading to pale blue-green' },
+                { file: 'pottery-10.jpg', caption: 'Green cup with a cobalt rim and drips' }
+              ] }
+        ] },
+        { name: 'Wearable Sculpture', pieces: [
+            { title: 'Mask', label: 'Wearable Sculpture 01', thumb: 'mask-closeup.jpg',
+              materials: 'Cardboard, cotton fabric, string',
+              method: 'Cardboard boxes stacked and cover the head and the strings are attached with glue gun',
+              idea: 'The strings represent freedom. Nature and the forest are the perfect place to learn all these systems and to feel nature.',
+              photos: [
+                { file: 'mask-closeup.jpg', caption: 'Worn, close-up' },
+                { file: 'mask-worn-1.jpg', caption: 'Worn, front' },
+                { file: 'mask-worn-2.jpg', caption: 'Worn, left side' },
+                { file: 'mask-worn-3.jpg', caption: 'Worn, back' },
+                { file: 'mask-worn-4.jpg', caption: 'Worn, right side' },
+                { file: 'mask-studio-1.jpg', caption: 'In the studio' },
+                { file: 'mask-studio-2.jpg', caption: 'In the studio, strings spilling over the table' }
+              ] }
+        ] },
+        { name: 'Installation & Video', pieces: [
+            { title: 'Q-Seum', label: 'Group installation with Brayden & Anthony', course: ART111, thumb: 'q-seum-video.jpg',
+              photos: [
+                { video: 'q-seum.mp4', file: 'q-seum-video-poster.jpg', caption: 'Video' },
+                { file: 'q-seum-poster.jpg', caption: 'Poster' }
+              ] },
+            { title: 'Social Media Work', label: 'Video', course: ART111, thumb: 'social-media-work-video.jpg',
+              photos: [
+                { video: 'social-media-work.mp4', file: 'social-media-work-video-poster.jpg', caption: 'Video' }
+              ] }
+        ] },
+        { name: 'Drawings', pieces: [
+            { title: 'Self-Portrait', label: 'Drawing, 2019', photos: [{ file: 'self-portrait-2019.jpg', caption: 'Drawing' }] },
+            { title: 'Two Children', label: 'Charcoal, 2019', photos: [{ file: 'two-children-2019.jpg', caption: 'Charcoal' }] },
+            { title: 'Still Life with Skull', label: 'Charcoal, 2019', photos: [{ file: 'skull-still-life-2019.jpg', caption: 'Charcoal' }] }
+        ] }
     ];
 
-    // Explorer-style "Thumbnails" view of the art folder
+    // Every piece in order, and every photo in order, so the viewer can
+    // step straight through the whole folder like a slideshow
+    const ART_PIECES = ART_GROUPS.flatMap(group => group.pieces);
+    const ART_PHOTOS = ART_PIECES.flatMap((piece, p) =>
+        piece.photos.map((photo, i) => ({ ...photo, piece: p, number: i + 1 })));
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    }
+
+    // Explorer-style "Thumbnails" view, one section per category
     function artFolderHtml() {
-        const thumbs = ART_PIECES.map((piece, i) => `
-            <button class="art-thumb${piece.video ? ' is-video' : ''}" data-index="${i}" title="${piece.title}">
-                <span class="art-thumb-frame"><img src="assets/art/thumbs/${piece.thumb || piece.file}" alt="${piece.title}" loading="lazy"></span>
-                <span class="art-thumb-label">${piece.title}</span>
-            </button>
-        `).join('');
+        let pieceIndex = 0;
+        const sections = ART_GROUPS.map(group => {
+            const thumbs = group.pieces.map(piece => {
+                const p = pieceIndex++;
+                const thumb = piece.thumb || piece.photos[0].file;
+                const hasVideo = piece.photos.some(photo => photo.video);
+                const count = piece.photos.length;
+                return `
+                    <button class="art-thumb${hasVideo ? ' is-video' : ''}" data-piece="${p}" title="${escapeHtml(piece.title)}">
+                        <span class="art-thumb-frame"><img src="assets/art/thumbs/${thumb}" alt="${escapeHtml(piece.title)}" loading="lazy"></span>
+                        <span class="art-thumb-label">${escapeHtml(piece.title)}</span>
+                        <span class="art-thumb-count">${count} ${count === 1 ? 'item' : 'items'}</span>
+                    </button>`;
+            }).join('');
+            const n = group.pieces.length;
+            return `
+                <section class="art-section">
+                    <h3 class="art-section-title">${escapeHtml(group.name)} <span>${n} ${n === 1 ? 'piece' : 'pieces'}</span></h3>
+                    <div class="art-grid">${thumbs}</div>
+                </section>`;
+        }).join('');
         return `
             <div class="art-explorer">
                 <div class="art-toolbar">
                     <svg viewBox="0 0 32 32"><use href="#i-art" /></svg>
                     <span>C:\\Users\\Benjamin\\My Art</span>
                 </div>
-                <div class="art-grid">${thumbs}</div>
-                <div class="art-status">${ART_PIECES.length} objects — click a picture or video to open it</div>
+                <div class="art-sections">${sections}</div>
+                <div class="art-status">${ART_PIECES.length} pieces, ${ART_PHOTOS.length} photos and videos — click a piece to open it</div>
             </div>
         `;
     }
@@ -155,12 +274,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (folder.dataset.wired) return;
         folder.dataset.wired = '1';
         folder.querySelectorAll('.art-thumb').forEach(thumb => {
-            thumb.addEventListener('click', () => openArtViewer(Number(thumb.dataset.index)));
+            thumb.addEventListener('click', () => {
+                const piece = Number(thumb.dataset.piece);
+                openArtViewer(ART_PHOTOS.findIndex(photo => photo.piece === piece));
+            });
         });
     }
 
     // A small "Windows Picture and Fax Viewer": one window that steps
-    // through the pieces. Opening another piece reuses the same window.
+    // through every photo, piece by piece, with the words about each piece
+    // underneath. Opening another piece reuses the same window.
     let artIndex = 0;
 
     function openArtViewer(index) {
@@ -170,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <img id="art-viewer-img" alt="">
                     <video id="art-viewer-video" controls playsinline preload="metadata" hidden></video>
                 </div>
+                <div class="art-viewer-info" id="art-viewer-info"></div>
                 <div class="art-viewer-bar">
                     <button class="xp-button" id="art-prev" aria-label="Previous picture">◀ Back</button>
                     <div class="art-viewer-caption">
@@ -191,31 +315,46 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showArt(index) {
-        artIndex = (index + ART_PIECES.length) % ART_PIECES.length;
-        const piece = ART_PIECES[artIndex];
+        artIndex = (index + ART_PHOTOS.length) % ART_PHOTOS.length;
+        const photo = ART_PHOTOS[artIndex];
+        const piece = ART_PIECES[photo.piece];
         const img = document.getElementById('art-viewer-img');
         const video = document.getElementById('art-viewer-video');
-        // Stop any video that was playing before switching pieces
+        const label = `${piece.title} — ${photo.caption}`;
+        // Stop any video that was playing before switching
         video.pause();
-        if (piece.video) {
+        if (photo.video) {
             img.hidden = true;
             img.removeAttribute('src');
             video.hidden = false;
-            video.poster = `assets/art/${piece.file}`;
-            video.src = `assets/art/${piece.video}`;
-            video.setAttribute('aria-label', piece.title);
+            video.poster = `assets/art/${photo.file}`;
+            video.src = `assets/art/${photo.video}`;
+            video.setAttribute('aria-label', label);
             video.play().catch(() => { /* browser wants a tap on the play button */ });
         } else {
             video.hidden = true;
             video.removeAttribute('src');
             video.load();
             img.hidden = false;
-            img.src = `assets/art/${piece.file}`;
-            img.alt = piece.title;
+            img.src = `assets/art/${photo.file}`;
+            img.alt = label;
         }
+
         document.getElementById('art-viewer-title').textContent = piece.title;
         document.getElementById('art-viewer-detail').textContent =
-            `${piece.detail} · ${artIndex + 1} of ${ART_PIECES.length}`;
+            `${photo.caption} · ${photo.number} of ${piece.photos.length}`;
+
+        // The words about the piece: what it is, what it's made of, why
+        const rows = [
+            ['', [piece.label, piece.course].filter(Boolean).join(' · ')],
+            ['Materials', piece.materials],
+            ['Method', piece.method],
+            [piece.ideaLabel || 'Idea', piece.idea]
+        ].filter(([, text]) => text);
+        const info = document.getElementById('art-viewer-info');
+        info.innerHTML = rows.map(([name, text]) =>
+            `<p>${name ? `<b>${escapeHtml(name)}:</b> ` : ''}${escapeHtml(text)}</p>`).join('');
+        info.hidden = rows.length === 0;
     }
 
     function stepArt(delta) {
