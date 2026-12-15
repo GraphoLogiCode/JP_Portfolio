@@ -1310,3 +1310,63 @@ body {
     width: 64px;
     height: 64px;
 }
+
+/* ===== MY ART: categories and piece info ===== */
+/* The folder scrolls as one list of category sections */
+.art-sections {
+    flex: 1;
+    overflow: auto;
+    background: #FFF;
+    padding-bottom: 8px;
+}
+
+.art-sections .art-grid {
+    flex: none;
+    overflow: visible;
+    padding-top: 4px;
+}
+
+.art-section-title {
+    margin: 0;
+    padding: 12px 14px 4px;
+    font-size: 13px;
+    color: #1E4FA8;
+    border-bottom: 1px solid #DCE6F5;
+}
+
+.art-section-title span {
+    margin-left: 6px;
+    font-weight: normal;
+    font-size: 11px;
+    color: #777;
+}
+
+.art-thumb-count {
+    margin-top: -4px;
+    font-size: 11px;
+    color: #777;
+}
+
+/* Words about the piece, under the photo */
+.art-viewer-info {
+    max-height: 32%;
+    overflow: auto;
+    padding: 8px 14px;
+    background: #FFF;
+    border-top: 1px solid #DDD;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.art-viewer-info p {
+    margin: 0 0 4px;
+}
+
+.art-viewer-info p:first-child {
+    color: #777;
+}
+
+.art-viewer-info[hidden] {
+    display: none;
+}
