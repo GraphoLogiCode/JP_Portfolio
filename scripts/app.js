@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (video) video.play().catch(() => { /* browser wants a tap on the play button */ });
     }
 
-    // ---- MIT Portfolio folder ----
+    // ---- Portfolio folder ----
     // The big folder in the middle of the desktop opens the portfolio
     // presentation itself, full size, right here on the site. The player in
     // assets/slides/ runs the slide deck's own pages (with its videos), so a
@@ -592,7 +592,7 @@ Type 'help' to see what's here.</div>
             'cv': 'CV',
             'projects': 'My Projects',
             'art': 'My Art',
-            'mit': 'MIT Portfolio',
+            'mit': 'Portfolio',
             'about': 'About Me.txt - Notepad',
             'contact': 'Contact',
             'terminal': 'Command Prompt'
@@ -805,7 +805,7 @@ Type 'help' to see what's here.</div>
                     '  cv            - open the CV window',
                     '  projects      - open the projects window',
                     '  art           - open the art folder',
-                    '  mit           - open the MIT Portfolio presentation',
+                    '  portfolio     - open the portfolio presentation',
                     '  contact       - open the contact window',
                     '  ls / dir      - list files here',
                     '  cat <file>    - view a file',
@@ -826,14 +826,14 @@ Type 'help' to see what's here.</div>
                 openAndNote('cv', 'CV');
             } else if (cmd === 'projects') {
                 openAndNote('projects', 'My Projects');
-            } else if (cmd === 'mit') {
-                openAndNote('mit', 'MIT Portfolio');
+            } else if (cmd === 'portfolio' || cmd === 'mit') {
+                openAndNote('mit', 'Portfolio');
             } else if (cmd === 'art') {
                 openAndNote('art', 'My Art');
             } else if (cmd === 'contact') {
                 openAndNote('contact', 'Contact');
             } else if (cmd === 'ls' || cmd === 'dir') {
-                print(' Directory of C:\\Users\\Benjamin\n\nresume.pdf\ncv.pdf\nMIT Portfolio\\\nprojects\\\nart\\\nabout_me.txt\ncontact.txt\nhouse_blueprint.dwg   [in progress]\nsecrets.txt');
+                print(' Directory of C:\\Users\\Benjamin\n\nresume.pdf\ncv.pdf\nPortfolio\\\nprojects\\\nart\\\nabout_me.txt\ncontact.txt\nhouse_blueprint.dwg   [in progress]\nsecrets.txt');
             } else if (cmd === 'cat') {
                 handleCat(rest);
             } else if (lower === 'sudo make me a sandwich') {
