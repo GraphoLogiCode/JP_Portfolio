@@ -393,53 +393,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ---- MIT Portfolio folder ----
-    // The big folder in the middle of the desktop. It gathers what an
-    // MIT Media Lab reviewer needs: each item opens a window that already
-    // exists on the site, except the slides, which open in a new tab.
-    const MIT_SLIDES_URL = 'https://claude.ai/artifact/55gsTHs5wdwBtt1pZ1fjGo';
-    const MIT_ITEMS = [
-        { label: 'Portfolio Slides', icon: 'i-slides', href: MIT_SLIDES_URL },
-        { label: 'Resume', icon: 'i-resume', open: 'resume' },
-        { label: 'CV', icon: 'i-cv', open: 'cv' },
-        { label: 'My Projects', icon: 'i-projects', open: 'projects' },
-        { label: 'Probability Lab Demo', icon: 'i-mediaplayer', open: 'demo' },
-        { label: 'My Art', icon: 'i-art', open: 'art' },
-        { label: 'About Me', icon: 'i-about', open: 'about' },
-        { label: 'Contact', icon: 'i-contact', open: 'contact' }
-    ];
-
+    // The big folder in the middle of the desktop opens the portfolio
+    // presentation itself, full size, right here on the site. The player in
+    // assets/slides/ runs the slide deck's own pages (with its videos), so a
+    // visitor never has to leave for another site or sign in anywhere.
     function mitFolderHtml() {
-        const items = MIT_ITEMS.map(item => {
-            const inner = `
-                <span class="art-thumb-frame"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#${item.icon}" /></svg></span>
-                <span class="art-thumb-label">${item.label}</span>`;
-            return item.href
-                ? `<a class="art-thumb" href="${item.href}" target="_blank" rel="noopener noreferrer" title="${item.label} (opens in a new tab)">${inner}</a>`
-                : `<button class="art-thumb" data-open="${item.open}" title="${item.label}">${inner}</button>`;
-        }).join('');
-        return `
-            <div class="art-explorer">
-                <div class="art-toolbar">
-                    <svg viewBox="0 0 32 32"><use href="#i-mit" /></svg>
-                    <span>C:\\Users\\Benjamin\\MIT Portfolio</span>
-                </div>
-                <div class="art-grid mit-grid">${items}</div>
-                <div class="art-status">${MIT_ITEMS.length} objects — Joosung (Benjamin) Park, application to the MIT Media Lab</div>
-            </div>
-        `;
+        return `<iframe class="slides-frame" src="assets/slides/index.html" title="Joo Sung — Portfolio (presentation)"
+            allow="fullscreen; autoplay" allowfullscreen></iframe>`;
     }
 
     function setupMitFolder() {
         const folder = document.getElementById('win-mit');
         if (folder.dataset.wired) return;
         folder.dataset.wired = '1';
-        folder.querySelectorAll('[data-open]').forEach(item => {
-            item.addEventListener('click', () => {
-                const target = item.dataset.open;
-                if (target === 'demo') openDemoVideo();
-                else openContent(target);
-            });
-        });
+        // A presentation deserves the whole desktop: open it maximized
+        if (!folder.classList.contains('maximized')) wm.toggleMaximize('mit');
+        // Hand the keyboard to the slides so the arrow keys work at once
+        const frame = folder.querySelector('.slides-frame');
+        frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (e) { /* ignore */ } });
     }
 
     // ---- Resume and CV ----
@@ -834,7 +805,7 @@ Type 'help' to see what's here.</div>
                     '  cv            - open the CV window',
                     '  projects      - open the projects window',
                     '  art           - open the art folder',
-                    '  mit           - open the MIT Portfolio folder',
+                    '  mit           - open the MIT Portfolio presentation',
                     '  contact       - open the contact window',
                     '  ls / dir      - list files here',
                     '  cat <file>    - view a file',
